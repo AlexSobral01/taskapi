@@ -2,10 +2,7 @@ package com.taskapi.demo.controller;
 
 import com.taskapi.demo.model.Task;
 import com.taskapi.demo.service.TaskService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -25,5 +22,10 @@ public class TaskController {
     @PostMapping("/api/task")
     public Task createTask(@RequestBody Task task) {
         return taskService.createTask(task);
+    }
+
+    @PutMapping("/api/{id}")
+    public Task changeTask(@RequestBody Task task, @PathVariable Long id) {
+        return taskService.changeTask(task, id);
     }
 }
