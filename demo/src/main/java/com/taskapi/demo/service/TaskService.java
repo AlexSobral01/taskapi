@@ -32,6 +32,21 @@ public class TaskService {
             taskToUpdate.setCompleted(task.isCompleted());
             return taskRepository.save(taskToUpdate);
         }
-        throw new RuntimeException("tarefa nao encontrada");
+        throw new RuntimeException("task not found");
+    }
+
+    public Task changePartialTask(Task task, Long id) {
+        Optional<Task> existingTask = taskRepository.findById(id);
+        if (existingTask.isPresent()) {
+            Task taskToUpdate = existingTask.get();
+            if (task.isCompleted() != null) {
+                taskToUpdate.setCompleted(task.isCompleted());
+            }
+            if (task.getTitle() != null) {
+                taskToUpdate.setTitle(task.getTitle());
+            }
+            return taskRepository.save(taskToUpdate);
+        }
+        throw new RuntimeException("task not found");
     }
 }

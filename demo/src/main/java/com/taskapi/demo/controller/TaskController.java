@@ -24,8 +24,13 @@ public class TaskController {
         return taskService.createTask(task);
     }
 
-    @PutMapping("/api/{id}")
+    @PutMapping("/api/task/{id}")
     public Task changeTask(@RequestBody Task task, @PathVariable Long id) {
         return taskService.changeTask(task, id);
+    }
+
+    @PatchMapping("/api/task/{id}")
+    public Task changePartialTask(@RequestBody Task task, @PathVariable Long id) {
+        return taskService.changePartialTask(task, id);
     }
 }
