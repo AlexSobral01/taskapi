@@ -1,8 +1,12 @@
 * {
-    font-family: sans-serif Arial;
+    font-family: sans-serif, Arial;
     border: none;
     outline: none;
     box-sizing: border-box;
+}
+
+.taskTitle {
+    color: #4b94b1;
 }
 
 main {
@@ -67,6 +71,11 @@ main > div {
     color: white;
     border-radius: 5px;
     cursor: pointer;
+}
+
+.task > form {
+    display: flex;
+    gap: 2px;
 }
 
 .hidden {
