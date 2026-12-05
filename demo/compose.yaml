@@ -1,0 +1,7 @@
+services:
+  app:
+    build: .
+    image: task-api
+    container_name: task-api-container
+    ports:
+      - "8080:8080"
