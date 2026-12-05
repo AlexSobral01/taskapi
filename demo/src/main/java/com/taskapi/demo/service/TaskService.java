@@ -49,4 +49,8 @@ public class TaskService {
         }
         throw new RuntimeException("task not found");
     }
+
+    public void deleteTask(Long id) {
+        taskRepository.deleteById(id);
+    }
 }

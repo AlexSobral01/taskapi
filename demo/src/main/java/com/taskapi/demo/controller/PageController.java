@@ -42,4 +42,11 @@ public class PageController {
 
         return ResponseEntity.ok().build();
     }
+
+    @DeleteMapping("/task/{id}")
+    public ResponseEntity<Void> deleteTask(@PathVariable Long id) {
+        taskService.deleteTask(id);
+
+        return ResponseEntity.ok().build();
+    }
 }

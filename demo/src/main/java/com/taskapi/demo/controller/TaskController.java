@@ -33,4 +33,11 @@ public class TaskController {
     public Task changePartialTask(@RequestBody Task task, @PathVariable Long id) {
         return taskService.changePartialTask(task, id);
     }
+
+    @DeleteMapping("/api/task/{id}")
+    public String deleteTask(@PathVariable Long id) {
+        taskService.deleteTask(id);
+
+        return "redirect:/";
+    }
 }
