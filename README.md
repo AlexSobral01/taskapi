@@ -4,7 +4,7 @@ A task management application built with **Java 17 and Spring Boot**. This proje
 
 ## Preview
 
-<p align="center">
+<p>
   <img src="demo/src/main/resources/static/preview.png" alt="Task API Preview">
 </p>
 
