@@ -76,14 +76,14 @@ H2 Database
 
 ### Requirements
 
-- Java 25 or compatible configured version.
+- Java 21 or compatible configured version.
 - Git.
 
 ### Clone the repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
-cd YOUR_PROJECT_DIRECTORY
+git clone https://github.com/AlexSobral01/taskapi.git
+cd taskapi
 ```
 
 ### Run the application
