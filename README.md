@@ -1,100 +1,73 @@
 # Task API
 
-A task management application built with **Java and Spring Boot**, featuring a REST API and a web interface powered by Thymeleaf.
+A task management application built with **Java 17 and Spring Boot**. This project provides a REST API for managing tasks, along with a web interface built using Thymeleaf.
 
-The project was developed to practice backend development, RESTful APIs, database integration, and the interaction between a Spring Boot backend and a web frontend.
+## Preview
+
+<p align="center">
+  <img src="demo/src/main/resources/static/preview.png" alt="Task API Preview">
+</p>
 
 ## Technologies
 
-- **Java**
-- **Spring Boot**
-- **Spring Data JPA**
-- **H2 Database**
-- **Thymeleaf**
-- **HTML, CSS and JavaScript**
-- **Maven**
+- Java 17
+- Spring Boot
+- Spring Data JPA
+- Thymeleaf
+- H2 Database
+- Maven
+- Docker
+- Docker Compose
 
 ## Features
 
-- Create tasks.
-- List all tasks.
-- Update task information.
-- Partially update tasks using PATCH.
-- Delete tasks.
-- Manage tasks through a web interface.
-- Store task data using H2 and Spring Data JPA.
-
-## Project Structure
-
-```text
-src/
-├── main/
-│   ├── java/com/taskapi/demo/
-│   │   ├── controller/
-│   │   │   ├── TaskController.java
-│   │   │   └── PageController.java
-│   │   ├── model/
-│   │   │   └── Task.java
-│   │   ├── repository/
-│   │   │   └── TaskRepository.java
-│   │   ├── service/
-│   │   │   └── TaskService.java
-│   │   └── DemoApplication.java
-│   └── resources/
-│       ├── static/
-│       │   └── index.css
-│       ├── templates/
-│       │   └── index.html
-│       └── application.properties
-└── pom.xml
-```
+- Create tasks
+- Retrieve all tasks
+- Update existing tasks
+- Partially update tasks
+- Delete tasks
+- Web interface for task management
+- RESTful API architecture
+- Docker support for simplified deployment
 
 ## Architecture
 
 The application follows a layered architecture:
 
 ```text
-Controller
-    ↓
-Service
-    ↓
-Repository
-    ↓
-H2 Database
+Controller → Service → Repository → Database
 ```
 
 - **Controller:** Handles HTTP requests and responses.
 - **Service:** Contains the application's business logic.
 - **Repository:** Handles database operations through Spring Data JPA.
-- **Model:** Represents the task entity.
-
-<p align="center">
-  <img src="demo/src/main/resources/static/preview.png" alt="Task API Preview">
-</p>
 
 ## Running Locally
 
 ### Requirements
 
-- Java 21 or compatible configured version.
-- Git.
+- Java 17
+- Git
 
-### Clone the repository
+Clone the repository:
 
 ```bash
 git clone https://github.com/AlexSobral01/taskapi.git
-cd taskapi
 ```
 
-### Run the application
-
-On Windows:
+Navigate to the project directory:
 
 ```bash
+cd taskapi/demo
+```
+
+Run the application on Windows:
+
+```powershell
 .\mvnw.cmd spring-boot:run
 ```
 
-On Linux or macOS:
+Or on Linux/macOS:
 
 ```bash
 ./mvnw spring-boot:run
@@ -106,50 +79,73 @@ The application will be available at:
 http://localhost:8080
 ```
 
-## REST API
+## Running with Docker
 
-Base URL:
+You can also run the application using Docker without manually installing Java or Maven.
 
-```text
-http://localhost:8080/api/task
+### Requirements
+
+- Docker
+- Docker Compose
+
+Build the image and start the application:
+
+```bash
+docker compose up --build
 ```
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/task` | Retrieve all tasks |
-| POST | `/api/task` | Create a task |
-| PATCH | `/api/task/{id}` | Partially update a task |
+To run in the background:
 
-### Task Model
-
-```json
-{
-  "id": 1,
-  "title": "Learn Spring Boot",
-  "completed": false
-}
+```bash
+docker compose up -d
 ```
 
-## Web Interface
+To stop the application while keeping the container:
 
-The application also provides a web interface where users can create, edit, and delete tasks.
+```bash
+docker compose stop
+```
 
-Access it through:
+To start it again:
+
+```bash
+docker compose start
+```
+
+To view application logs:
+
+```bash
+docker compose logs -f
+```
+
+To stop and remove the container:
+
+```bash
+docker compose down
+```
+
+The application will be available at:
 
 ```text
 http://localhost:8080
 ```
 
+## REST API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/task` | Retrieve all tasks |
+| POST | `/api/task` | Create a task |
+| PUT | `/api/task/{id}` | Update a task |
+| PATCH | `/api/task/{id}` | Partially update a task |
+| DELETE | `/api/task/{id}` | Delete a task |
+
 ## Database
 
-The project uses an H2 in-memory database with Spring Data JPA.
+This project uses the H2 in-memory database with Spring Data JPA.
 
-The H2 console is available at:
+Since the database is in-memory, its data is not preserved when the application is restarted.
 
-```text
-http://localhost:8080/h2-console
-```
+---
 
-## License
-
-This project was created for educational purposes and personal development.
+**Developed as a learning project to explore Java, Spring Boot, REST APIs, database integration, Thymeleaf, and Docker.**
