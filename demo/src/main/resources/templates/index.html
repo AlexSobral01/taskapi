@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/index.css}">
+    <title>Task</title>
+</head>
+
+<body>
+
+<main>
+
+    <h1>Task to do</h1>
+
+    <form class="addTaskContainer"
+          th:action="@{/task}"
+          method="post">
+        <input type="text" name="title" placeholder="Write a task" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <div class="tasksContainer">
+        <div class="task" th:each="task : ${tasks}">
+            <p class="title" th:text="${task.title}"></p>
+            <input
+                class="newTitle hidden"
+                type="text"
+                th:value="${task.title}"
+            >
+            <form class="alter_form">
+                <button
+                    type="button"
+                    class="editButton edit"
+                    th:attr="data-id=${task.id}"
+                >Edit
+                </button>
+                <button
+                    type="button"
+                    class="saveButton edit hidden"
+                >Save
+                </button>
+                <button
+                    type="button"
+                    class="delete"
+                >Delete
+                </button>
+            </form>
+        </div>
+    </div>
+</main>
+
+<script>
+
+    const EditButtons = document.querySelectorAll(".editButton");
+
+    EditButtons.forEach(EditButton => {
+
+        const task = EditButton.closest(".task");
+
+        const id = EditButton.dataset.id;
+
+        const SaveButton = task.querySelector(".saveButton");
+        const newTitle = task.querySelector(".newTitle");
+        const title = task.querySelector(".title");
+
+        EditButton.addEventListener("click", () => {
+
+            EditButton.classList.add("hidden");
+            title.classList.add("hidden");
+
+            newTitle.classList.remove("hidden");
+            SaveButton.classList.remove("hidden");
+
+            newTitle.focus();
+
+        });
+
+        SaveButton.addEventListener("click", async () => {
+
+            const updatedTitle = newTitle.value.trim();
+
+            if (!updatedTitle) {
+                alert("The title cannot be empty!");
+                return;
+            }
+
+            try {
+
+                const response = await fetch(`/task/${id}`, {
+
+                    method: "PATCH",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        title: updatedTitle
+                    })
+
+                });
+
+                if (response.ok) {
+
+                    location.reload();
+
+                } else {
+
+                    console.error("Error updating task:", response.status);
+                    alert("Could not update task!");
+
+                }
+
+            } catch (error) {
+
+                console.error("Request failed:", error);
+                alert("Could not connect to the server!");
+
+            }
+
+        });
+
+    });
+
+</script>
+
+</body>
+</html>

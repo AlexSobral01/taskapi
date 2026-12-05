@@ -1,0 +1,82 @@
+* {
+    font-family: sans-serif Arial;
+    border: none;
+    outline: none;
+    box-sizing: border-box;
+}
+
+main {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+}
+
+main > div {
+    width: 350px;
+    padding: 20px;
+    border: solid skyblue;
+    border-radius: 5px;
+}
+
+.addTaskContainer {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    padding: 15px 0;
+}
+
+.addTaskContainer > input {
+    padding: 10px;
+    border: solid skyblue;
+    border-radius: 20px 0 0 20px
+}
+
+.addTaskContainer > input:focus {
+    border: solid #4b94b1;
+    outline: none;
+    transition: 500ms ease-in-out;
+}
+
+.addTaskContainer > button {
+    background-color: skyblue;
+    color: white;
+    border: none;
+    padding: 0 10px;
+    border-radius: 0 20px 20px 0;
+}
+.addTaskContainer > button:hover {
+    cursor: pointer;
+    background-color: #4b94b1;
+    transition: 500ms ease-in-out;
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 15px;
+    border: 0.8px solid skyblue;
+    padding: 5px 15px;
+    border-radius: 5px;
+}
+
+.task > form > button {
+    padding: 5px 10px;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+.edit {
+    background-color: #48fd9c;
+}
+
+.delete {
+    background-color: indianred;
+}
